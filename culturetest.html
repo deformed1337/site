@@ -1,0 +1,105 @@
+<!DOCTYPE html> <html lang="ru"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Тест: Культура Беларуси</title> <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Merriweather:wght@300;400&display=swap" rel="stylesheet"> <style> * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: 'Merriweather', serif; line-height: 1.7; max-width: 800px; margin: 0 auto; padding: 40px 20px; background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 50%, #c3e6cb 100%); color: #1a4a1a; min-height: 100vh; } .header { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; padding: 30px; border-radius: 20px; text-align: center; margin-bottom: 40px; box-shadow: 0 10px 40px rgba(39, 174, 96, 0.3); } h1 { font-family: 'Playfair Display', serif; font-size: 2.5em; margin: 0; text-shadow: 0 2px 4px rgba(0,0,0,0.2); } .back-link { display: inline-block; background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: 500; transition: all 0.3s ease; margin-bottom: 20px; } .back-link:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3); } .question { background: rgba(255,255,255,0.9); border-radius: 15px; padding: 25px; margin-bottom: 20px; border-left: 5px solid #27ae60; box-shadow: 0 5px 20px rgba(39,174,96,0.15); } .question h3 { color: #27ae60; font-family: 'Playfair Display', serif; margin-top: 0; margin-bottom: 15px; } .options { margin: 15px 0; } .option { display: block; padding: 12px 15px; margin: 8px 0; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; user-select: none; } .option:hover { background: #e8f5e8; border-color: #27ae60; transform: translateX(5px); } .option.selected { background: #27ae60 !important; color: white; border-color: #2ecc71; } .result { text-align: center; padding: 30px; background: rgba(255,255,255,0.95); border-radius: 20px; margin-top: 30px; display: none; } .score { font-size: 2em; font-family: 'Playfair Display', serif; color: #27ae60; margin-bottom: 15px; } button { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; padding: 15px 30px; border: none; border-radius: 25px; font-size: 1.1em; cursor: pointer; transition: all 0.3s ease; margin: 10px; font-family: 'Merriweather', serif; } button:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(39,174,96,0.4); } @media (max-width: 600px) { body { padding: 20px 10px; } h1 { font-size: 2em; } .header { padding: 20px; } } </style> </head> <body> <div class="header"> <h1>Тест: Культура Беларуси</h1> <p>Проверь свои знания о традициях и искусстве!</p> </div>
+
+<a href="index.html" class="back-link">← На главную</a>
+
+<div id="quiz">
+    <div class="question" id="q1">
+        <h3>1. Как называется главный летний языческий праздник с венками и кострами?</h3>
+        <div class="options">
+            <div class="option" onclick="selectAnswer(1, 'Купалье')">Купалье</div>
+            <div class="option" onclick="selectAnswer(1, 'Масленица')">Масленица</div>
+            <div class="option" onclick="selectAnswer(1, 'Коляды')">Коляды</div>
+        </div>
+    </div>
+    
+    <div class="question" id="q2">
+        <h3>2. Что такое рушник в белорусской культуре?</h3>
+        <div class="options">
+            <div class="option" onclick="selectAnswer(2, 'Вышитая ткань с орнаментом')">Вышитая ткань с орнаментом</div>
+            <div class="option" onclick="selectAnswer(2, 'Музыкальный инструмент')">Музыкальный инструмент</div>
+            <div class="option" onclick="selectAnswer(2, 'Танец')">Танец</div>
+        </div>
+    </div>
+    
+    <div class="question" id="q3">
+        <h3>3. Как называется национальный белорусский танец?</h3>
+        <div class="options">
+            <div class="option" onclick="selectAnswer(3, 'Браны')">Браны</div>
+            <div class="option" onclick="selectAnswer(3, 'Вальс')">Вальс</div>
+            <div class="option" onclick="selectAnswer(3, 'Полонез')">Полонез</div>
+        </div>
+    </div>
+    
+    <div class="question" id="q4">
+        <h3>4. Какой фестиваль искусств проходит ежегодно в Витебске?</h3>
+        <div class="options">
+            <div class="option" onclick="selectAnswer(4, 'Славянский базар')">Славянский базар</div>
+            <div class="option" onclick="selectAnswer(4, 'Купалье')">Купалье</div>
+            <div class="option" onclick="selectAnswer(4, 'Масленица')">Масленица</div>
+        </div>
+    </div>
+    
+    <div class="question" id="q5">
+        <h3>5. Что является основой белорусского народного оркестра?</h3>
+        <div class="options">
+            <div class="option" onclick="selectAnswer(5, 'Цимбалы')">Цимбалы</div>
+            <div class="option" onclick="selectAnswer(5, 'Бубен')">Бубен</div>
+            <div class="option" onclick="selectAnswer(5, 'Гитара')">Гитара</div>
+        </div>
+    </div>
+    
+    <button onclick="checkQuiz()">Проверить результаты</button>
+</div>
+
+<div id="result" class="result">
+    <div class="score" id="score">0/5</div>
+    <p id="message"></p>
+    <button onclick="resetQuiz()">Пройти заново</button>
+
+<script>
+    let answers = {};
+    let score = 0;
+
+    function selectAnswer(questionNum, answer) {
+        answers[questionNum] = answer;
+        document.querySelectorAll(`#q${questionNum} .option`).forEach(opt => {
+            opt.classList.remove('selected');
+        });
+        event.target.classList.add('selected');
+    }
+
+    function checkQuiz() {
+        score = 0;
+        const correctAnswers = {
+            1: 'Купалье', 
+            2: 'Вышитая ткань с орнаментом', 
+            3: 'Браны', 
+            4: 'Славянский базар', 
+            5: 'Цимбалы'
+        };
+        
+        for (let q in answers) {
+            if (answers[q] === correctAnswers[q]) score++;
+        }
+        
+        document.getElementById('score').textContent = `${score}/5`;
+        document.getElementById('message').textContent = 
+            score === 5 ? 'Отлично!' :
+            score >= 3 ? 'Хорошо!' : 
+            'Попробуй ещё раз!';
+        
+        document.getElementById('quiz').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+    }
+
+    function resetQuiz() {
+        answers = {};
+        score = 0;
+        document.getElementById('quiz').style.display = 'block';
+        document.getElementById('result').style.display = 'none';
+        document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+    }
+</script>
+
+</body> </html>

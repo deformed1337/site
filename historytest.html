@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: История Беларуси</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Merriweather:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body {font-family: 'Merriweather', serif; line-height: 1.7; max-width: 800px; margin: 0 auto; padding: 40px 20px; background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 50%, #c3e6cb 100%); color: #1a4a1a;}
+        .header {background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; padding: 30px; border-radius: 20px; text-align: center; margin-bottom: 40px; box-shadow: 0 10px 40px rgba(39, 174, 96, 0.3);}
+        h1 {font-family: 'Playfair Display', serif; font-size: 2.5em; margin: 0; text-shadow: 0 2px 4px rgba(0,0,0,0.2);}
+        .back-link {display: inline-block; background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: 500; transition: all 0.3s ease; margin-bottom: 20px;}
+        .back-link:hover {transform: translateY(-2px); box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3);}
+        .question {background: rgba(255,255,255,0.9); border-radius: 15px; padding: 25px; margin-bottom: 20px; border-left: 5px solid #27ae60; box-shadow: 0 5px 20px rgba(39,174,96,0.15);}
+        .question h3 {color: #27ae60; font-family: 'Playfair Display', serif; margin-top: 0;}
+        .options {margin: 15px 0;}
+        .option {display: block; padding: 12px 15px; margin: 8px 0; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent;}
+        .option:hover {background: #e8f5e8; border-color: #27ae60; transform: translateX(5px);}
+        .option.selected {background: #27ae60; color: white; border-color: #2ecc71;}
+        .result {text-align: center; padding: 30px; background: rgba(255,255,255,0.95); border-radius: 20px; margin-top: 30px; display: none;}
+        .score {font-size: 2em; font-family: 'Playfair Display', serif; color: #27ae60; margin-bottom: 15px;}
+        button {background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; padding: 15px 30px; border: none; border-radius: 25px; font-size: 1.1em; cursor: pointer; transition: all 0.3s ease; margin: 10px;}
+        button:hover {transform: translateY(-2px); box-shadow: 0 8px 25px rgba(39,174,96,0.4);}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 Тест: История Беларуси</h1>
+    </div>
+    <a href="index.html" class="back-link">← На главную</a>
+
+    <div id="quiz">
+        <div class="question" id="q1">
+            <h3>1. Когда впервые упоминается Полоцк в летописях?</h3>
+            <div class="options">
+                <div class="option" onclick="selectAnswer(1, '862')">862 год</div>
+                <div class="option" onclick="selectAnswer(1, '1020')">1020 год</div>
+                <div class="option" onclick="selectAnswer(1, '1200')">1200 год</div>
+            </div>
+        </div>
+        <div class="question" id="q2">
+            <h3>2. Кто объединил земли в Великое княжество Литовское?</h3>
+            <div class="options">
+                <div class="option" onclick="selectAnswer(2, 'Миндовг')">Князь Миндовг</div>
+                <div class="option" onclick="selectAnswer(2, 'Всеслав')">Всеслав Чародей</div>
+                <div class="option" onclick="selectAnswer(2, 'Витовт')">Витольд</div>
+            </div>
+        </div>
+        <div class="question" id="q3">
+            <h3>3. Когда была Люблинская уния?</h3>
+            <div class="options">
+                <div class="option" onclick="selectAnswer(3, '1569')">1569 год</div>
+                <div class="option" onclick="selectAnswer(3, '1772')">1772 год</div>
+                <div class="option" onclick="selectAnswer(3, '1918')">1918 год</div>
+            </div>
+        </div>
+        <div class="question" id="q4">
+            <h3>4. Что провозгласили в 1918 году?</h3>
+            <div class="options">
+                <div class="option" onclick="selectAnswer(4, 'БНР')">Белорусскую Народную Республику (БНР)</div>
+                <div class="option" onclick="selectAnswer(4, 'БССР')">Беларускую ССР (БССР)</div>
+                <div class="option" onclick="selectAnswer(4, 'Речь Посполитая')">Речь Посполитую</div>
+            </div>
+        </div>
+        <div class="question" id="q5">
+            <h3>5. Когда Беларусь стала независимой?</h3>
+            <div class="options">
+                <div class="option" onclick="selectAnswer(5, '1991')">1991 год</div>
+                <div class="option" onclick="selectAnswer(5, '1944')">1944 год</div>
+                <div class="option" onclick="selectAnswer(5, '1922')">1922 год</div>
+            </div>
+        </div>
+        <button onclick="checkQuiz()">Проверить результаты</button>
+    </div>
+
+    <div id="result" class="result">
+        <div class="score" id="score">0/5</div>
+        <p id="message"></p>
+        <button onclick="resetQuiz()">Пройти заново</button>
+    </div>
+
+    <script>
+        let answers = {};
+        let score = 0;
+
+        function selectAnswer(questionNum, answer) {
+            answers[questionNum] = answer;
+            document.querySelectorAll(`#q${questionNum} .option`).forEach(opt => opt.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        function checkQuiz() {
+            score = 0;
+            const correctAnswers = {
+                1: '862', 2: 'Миндовг', 3: '1569', 4: 'БНР', 5: '1991'
+            };
+            
+            for (let q in answers) {
+                if (answers[q] === correctAnswers[q]) score++;
+            }
+            
+            document.getElementById('score').textContent = `${score}/5`;
+            document.getElementById('message').textContent = 
+                score === 5 ? 'Отлично!' :
+                score >= 3 ? 'Хорошо!' : 'Попробуй ещё раз!';
+            
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function resetQuiz() {
+            answers = {};
+            score = 0;
+            document.getElementById('quiz').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+        }
+    </script>
+</body>
+</html>
